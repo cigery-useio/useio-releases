@@ -11,7 +11,7 @@
 数据零上传，模型自由配置，记忆持久沉淀，越用越懂你。
 
 ![Latest Release](https://img.shields.io/github/v/release/cigery-useio/useio-releases?style=flat-square&color=6c5ce7)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-00cec9?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-00cec9?style=flat-square)
 ![License](https://img.shields.io/badge/license-EULA-00b894?style=flat-square)
 ![Local First](https://img.shields.io/badge/100%25-Local--First-6c5ce7?style=flat-square)
 
@@ -190,7 +190,7 @@ UseIO 住在你电脑里，接管的是你整台电脑的工作流。编程只�
 
 安全方面，截屏分析、窗口枚举等只读操作无需确认；点击、输入等会改变系统状态的操作，需要你确认后才会执行。连续多轮操作无进展时，UseIO 会自动停下并向你说明，避免盲目重试。
 
-> ⚠️ 屏幕感知依赖视觉模型。使用桌面自动化前，请确保已在模型管理中配置支持视觉理解的模型。
+> ⚠️ 屏幕感知依赖视觉模型。使用桌面自动化前，请确保已在 **模型配置** 中配置支持视觉理解的模型。
 
 ### 🎤 语音输入 — 本地离线语音转文字，说话即输入
 
@@ -212,6 +212,8 @@ UseIO 住在你电脑里，接管的是你整台电脑的工作流。编程只�
 - **表格与对比视图** — 多方案参数、版本差异、报价清单并排对照
 - **键值清单与指标卡片组** — 字段型信息、关键指标一眼看清
 - **分步清单与自定义布局** — 流程、检查项、任务进度按步骤展开
+- **折叠面板** — 长内容按章节折叠收起，同组面板一次只展开一个
+- **表格列级声明** — 按列分别设置宽度与底色，字段再多也能对齐
 - **SVG 静态图表** — 折线、柱状、面积、散点、饼图 / 环形图
 
 **只读、隔离、可控**：
@@ -268,7 +270,7 @@ UseIO 住在你电脑里，接管的是你整台电脑的工作流。编程只�
 | 类型 | 说明 | 适合人群 |
 |------|------|---------|
 | **NSIS 安装包** (`.exe`) | 标准安装程序，支持自定义安装路径 | 大多数用户 |
-| **便携版** (`.exe`) | 免安装，解压即用，不写注册表 | 需要便携使用的用户 |
+| **便携版** (`.exe`) | 免安装，双击即用，不写注册表，数据保存在程序同目录的 `data` 文件夹 | 需要便携使用的用户 |
 
 ### macOS
 
@@ -278,14 +280,7 @@ UseIO 住在你电脑里，接管的是你整台电脑的工作流。编程只�
 
 ### Linux
 
-| 格式 | 说明 |
-|------|------|
-| **AppImage** (`.AppImage`) | 免安装，下载后赋予执行权限即可运行 |
-
-```bash
-chmod +x UseIO-*.AppImage
-./UseIO-*.AppImage
-```
+🚧 **正在准备中，暂未提供下载。** 首个 Linux 版本（AppImage）发布后会在这里补充下载说明与系统要求。
 
 > 📥 前往 [Releases 页面](https://github.com/cigery-useio/useio-releases/releases) 选择最新版本下载
 
@@ -295,7 +290,7 @@ chmod +x UseIO-*.AppImage
 |------|------------|------|---------|
 | Windows | Windows 10 1809+ | x64 | > 2 GB |
 | macOS | macOS 13 Ventura+ | Apple Silicon / Intel | > 2 GB |
-| Linux | Ubuntu 20.04+ | x64 | > 2 GB |
+| Linux | Ubuntu 20.04+（即将支持） | x64 | > 2 GB |
 
 ---
 
@@ -309,8 +304,8 @@ chmod +x UseIO-*.AppImage
 
 UseIO 不内置任何模型，你需要配置一个 LLM API：
 
-1. 进入 **设置 → 模型管理**，点击 **添加模型**
-2. 填写 API Base URL、API Key、模型名称
+1. 进入左侧导航 **模型配置**，点击 **添加模型**
+2. 填写 API Base URL、API Key、模型名称（接口协议固定为「兼容 OpenAI 接口协议」，无需选择）
 3. 保存后即可在对话中使用
 
 > 💡 以智谱 GLM 为例：
@@ -348,7 +343,7 @@ UseIO 会自动拆解任务、调用工具、逐步执行，你只需确认关�
 | **浏览器自动化** | 控制 Chrome 执行多步骤网页操作、数据采集、表单填写 |
 | **Computer Use 桌面自动化** | 像人一样操作任意桌面应用：屏幕感知、窗口管理、鼠标键盘输入、剪贴板与滚动 |
 | **语音输入** | 本地离线语音转文字（SenseVoice），说话即输入，AI 自动润色纠错，支持多源下载与离线导入 |
-| **AI 结果可视化** | 实验性功能，默认关闭：把结论渲染为表格、清单、指标卡片、对比视图与 SVG 静态图表，只读展示、样式隔离 |
+| **AI 结果可视化** | 实验性功能，默认关闭：把结论渲染为表格（列宽可调）、清单、指标卡片、对比视图、折叠面板与 SVG 静态图表，只读展示、样式隔离 |
 | **代码沙箱** | 内置 JavaScript / Python 执行环境，安全隔离 |
 | **集成终端** | 执行 shell 命令，支持常驻进程管理和多会话 |
 | **文档解析** | Word / Excel / PowerPoint / PDF 结构化提取 + OCR 图片文字识别 |
